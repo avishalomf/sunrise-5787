@@ -1,4 +1,4 @@
-<!-- גרסת אפליקציה: v78.56 -->
+<!-- גרסת אפליקציה: v78.57 -->
 <!DOCTYPE html>
 <html dir="rtl" lang="he">
 <head>
@@ -21,19 +21,6 @@ body{
   display:flex;flex-direction:column;
   align-items:center;justify-content:space-between;
   padding:2px 4px env(safe-area-inset-bottom,4px);
-  transition: transform 0.3s ease;
-}
-
-/* מצב סיבוב ידני כפוי (גם כשנעול) */
-body.force-landscape {
-  transform: rotate(90deg);
-  transform-origin: bottom right;
-  position: absolute;
-  top: -100vw;
-  left: 0;
-  width: 100dvh;
-  height: 100vw;
-  overflow: hidden;
 }
 
 /* מעטפת סימולטור למחשב */
@@ -47,6 +34,32 @@ body.simulate-mobile{
   position: relative;
   overflow: hidden;
   margin-top: calc((100dvh - 860px) / 2);
+}
+
+/* ── כפתור צף לסיבוב מהיר (בסגנון Zoom) ── */
+.floating-rotate-btn{
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  width: 48px;
+  height: 48px;
+  background: rgba(26, 18, 0, 0.85);
+  border: 2px solid var(--gold);
+  border-radius: 50%;
+  color: var(--gold);
+  font-size: 22px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 999;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.5);
+  transition: transform 0.2s, background 0.2s;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.floating-rotate-btn:active {
+  transform: scale(0.9);
 }
 
 /* ── HEADER & TOP SECTION ── */
@@ -199,25 +212,24 @@ body.simulate-mobile{
 .db.reset-app{background:#3a1010;border-color:#8a2020;color:#ff9090;font-weight:bold;}
 .db.force-refresh{background:#003a20;border-color:#008a40;color:#90ffc0;font-weight:bold;}
 .db.sim-btn{background:#00203a;border-color:#005a90;color:#90d0ff;font-weight:bold;}
-.db.rotate-btn{background:#3a2000;border-color:#905a00;color:#ffdf90;font-weight:bold;}
 
-/* מצב אופקי אוטומטי או ידני */
+/* מצב אופקי (אוכלט אוטומטית או עקב לחיצה על כפתור סיבוב) */
 @media(orientation:landscape){
-  body:not(.force-landscape){
+  body{
     flex-direction:row;flex-wrap:wrap;align-items:flex-start;
     padding:0;width:100vw;height:100dvh;
   }
-  body:not(.force-landscape).simulate-mobile{max-width:none;max-height:none;border:none;border-radius:0;box-shadow:none;margin-top:0;}
-  body:not(.force-landscape) .header,body:not(.force-landscape) .color-bar,body:not(.force-landscape) .dbg{width:100%;}
-  body:not(.force-landscape) .top-info-row{justify-content:center;gap:40px;margin-top:0;}
-  body:not(.force-landscape) .current-time{transform:scaleX(0.82) !important;}
-  body:not(.force-landscape) .cards-container{
+  body.simulate-mobile{max-width:none;max-height:none;border:none;border-radius:0;box-shadow:none;margin-top:0;}
+  .header,.color-bar,.dbg{width:100%;}
+  .top-info-row{justify-content:center;gap:40px;margin-top:0;}
+  .current-time{transform:scaleX(0.82) !important;}
+  .cards-container{
     flex-direction:row;gap:6px;
     height:calc(100dvh - 2px);width:100%;padding:0 6px;
     align-items:center;
     margin-top:-72px;
   }
-  body:not(.force-landscape) .card-hanetz{
+  .card-hanetz{
     flex:1;
     justify-content:center;
     align-items:center;
@@ -226,12 +238,12 @@ body.simulate-mobile{
     height:auto;
     max-height:72%;
   }
-  body:not(.force-landscape) .card-hanetz .hanetz-time{display:none;}
-  body:not(.force-landscape) .inline-hanetz{display:block;}
-  body:not(.force-landscape) .clock-mode{width:100vw;height:100dvh;}
-  body:not(.force-landscape) .heb-date{font-size:min(2.2vw,12px);}
-  body:not(.force-landscape) .current-time,body:not(.force-landscape) .inline-hanetz-time{font-size:min(18vw, 24dvh) !important;}
-  body:not(.force-landscape) .hanetz-cd{
+  .card-hanetz .hanetz-time{display:none;}
+  .inline-hanetz{display:block;}
+  .clock-mode{width:100vw;height:100dvh;}
+  .heb-date{font-size:min(2.2vw,12px);}
+  .current-time,.inline-hanetz-time{font-size:min(18vw, 24dvh) !important;}
+  .hanetz-cd{
     font-size:min(33vw, 60dvh) !important;
     line-height:0.9;
     margin-top:0;
@@ -242,8 +254,11 @@ body.simulate-mobile{
 </head>
 <body>
 
+<!-- כפתור צף לסיבוב מהיר -->
+<div class="floating-rotate-btn" onclick="toggleLandscapeMode()" title="סובב מסך">⟳</div>
+
 <div class="header" id="hdrEl">
-  <div class="version-badge" onclick="toggleDbg()">v78.56 🔧</div>
+  <div class="version-badge" onclick="toggleDbg()">v78.57 🔧</div>
   <div class="heb-date" id="hebDate">טוען...</div>
   <div class="greg-date" id="gregDate"></div>
   
@@ -269,7 +284,7 @@ body.simulate-mobile{
 </div>
 
 <div class="clock-mode" id="clockMode">
-  <div class="version-badge" style="position:absolute;top:4px;left:4px;" onclick="toggleDbg()">v78.56 🔧</div>
+  <div class="version-badge" style="position:absolute;top:4px;left:4px;" onclick="toggleDbg()">v78.57 🔧</div>
   <div class="clock-live-time" id="segCanvas">--:--:--</div>
   <div class="clock-date" id="clockDate"></div>
   <div class="clock-tomorrow" id="clockTomorrow"></div>
@@ -297,7 +312,6 @@ body.simulate-mobile{
     <button class="db" id="btnPlus5">+5 דק׳</button>
     <button class="db" id="btnPlus12">+12 דק׳</button>
     <button class="db" onclick="resetDebug()">⟳ אמיתי</button>
-    <button class="db rotate-btn" onclick="toggleManualRotate()">🔄 סיבוב מסך ידני</button>
     <button class="db force-refresh" onclick="forceRefreshApp()">⚡ ריענון מטמון</button>
     <button class="db reset-app" onclick="resetAppCompletely()">🗑️ איפוס</button>
     <button class="db" onclick="exitFS()">יציאה ממסך מלא</button>
@@ -439,14 +453,14 @@ applyTheme(currentTheme);
 let hideTimer=null;
 let hideTimerMain=null;
 document.getElementById('clockMode').addEventListener('click', e=>{
-  if(e.target.classList.contains('color-dot')||e.target.closest('.version-badge')) return;
+  if(e.target.classList.contains('color-dot')||e.target.closest('.version-badge')||e.target.classList.contains('floating-rotate-btn')) return;
   const bar = document.getElementById('colorBarClock');
   bar.style.opacity='1';
   clearTimeout(hideTimer);
   hideTimer = setTimeout(()=>{ bar.style.opacity='0'; }, 3000);
 });
 document.body.addEventListener('click', e=>{
-  if(e.target.classList.contains('color-dot')||e.target.closest('#clockMode')||e.target.closest('#dbg')||e.target.closest('.version-badge')) return;
+  if(e.target.classList.contains('color-dot')||e.target.closest('#clockMode')||e.target.closest('#dbg')||e.target.closest('.version-badge')||e.target.classList.contains('floating-rotate-btn')) return;
   const bar = document.getElementById('colorBar');
   bar.style.opacity='1';
   clearTimeout(hideTimerMain);
@@ -628,8 +642,17 @@ function toggleMobileSimulator(){
   document.body.classList.toggle('simulate-mobile');
 }
 
-function toggleManualRotate(){
-  document.body.classList.toggle('force-landscape');
+/* סיבוב מהיר חלק בלי מסך שחור על ידי פתיחת מצב אופקי אוטומטי */
+function toggleLandscapeMode(){
+  if(screen.orientation && screen.orientation.lock){
+    screen.orientation.lock('landscape').catch(() => {
+      // אם הנעילה נחסמת על ידי הדפדפן, נשען על מעבר אוטומטי למצב מחווה / סיבוב בסיסי
+      alert('הדפדפן חוסם נעילת כיוון אוטומטית. סובב את המכשיר פיזית או השתמש בסימולטור.');
+    });
+  } else {
+    // פתרון גיבוי: מעבר למצב סיבוב או פתיחת מצב מלא
+    alert('נעילת מסך חומרתית פעילה. מומלץ להשתמש בסיבוב האוטומטי של המכשיר או בכפתור הסימולטור.');
+  }
 }
 
 async function forceRefreshApp(){
@@ -664,20 +687,20 @@ async function resetAppCompletely(){
 }
 
 document.addEventListener('touchstart', e=>{
-  if(e.target.classList.contains('color-dot')||e.target.classList.contains('db')||e.target.closest('.version-badge')) return;
+  if(e.target.classList.contains('color-dot')||e.target.classList.contains('db')||e.target.closest('.version-badge')||e.target.classList.contains('floating-rotate-btn')) return;
   pt = setTimeout(toggleDbg, 800);
 }, {passive:true});
 document.addEventListener('touchend', ()=>clearTimeout(pt), {passive:true});
 document.addEventListener('touchmove', ()=>clearTimeout(pt), {passive:true});
 
 document.addEventListener('mousedown', e=>{
-  if(e.target.classList.contains('color-dot')||e.target.classList.contains('db')||e.target.closest('.version-badge')) return;
+  if(e.target.classList.contains('color-dot')||e.target.classList.contains('db')||e.target.closest('.version-badge')||e.target.classList.contains('floating-rotate-btn')) return;
   pt = setTimeout(toggleDbg, 800);
 });
 document.addEventListener('mouseup', ()=>clearTimeout(pt));
 
 document.addEventListener('click', e=>{
-  if(e.target.classList.contains('db') || e.target.closest('#dbg') || e.target.closest('.version-badge')) return;
+  if(e.target.classList.contains('db') || e.target.closest('#dbg') || e.target.closest('.version-badge') || e.target.classList.contains('floating-rotate-btn')) return;
   tapC++; clearTimeout(tapT);
   tapT = setTimeout(()=>tapC=0, 600);
   if(tapC>=3){ tapC=0; toggleDbg(); }

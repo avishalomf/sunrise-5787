@@ -286,19 +286,19 @@ body.force-landscape .clock-live-time {
     transform:scaleX(0.84) translateX(0) !important;
   }
   .cards-container{
-    flex-direction:row;gap:8px;
+    flex-direction:row;gap:6px;
     height:calc(100dvh - 2px);width:100%;padding:0 8px;
     align-items:center;
-    margin-top:-36px;
+    margin-top:-50px; /* הרמנו את האזור מעט כלפי מעלה */
   }
   .card-hanetz{
     flex:1;
     justify-content:center;
     align-items:center;
-    padding:4px 6px;
+    padding:2px 6px;
     margin:0;
     height:auto;
-    max-height:74%;
+    max-height:70%; /* צמצמנו מעט את הגובה המרבי כדי שלא יחרוג למטה */
   }
   .card-hanetz .hanetz-time{display:none;}
   .inline-hanetz{display:block;}

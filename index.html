@@ -1,4 +1,4 @@
-<!-- גרסת אפליקציה: v78.57 -->
+<!-- גרסת אפליקציה: v78.58 -->
 <!DOCTYPE html>
 <html dir="rtl" lang="he">
 <head>
@@ -21,6 +21,58 @@ body{
   display:flex;flex-direction:column;
   align-items:center;justify-content:space-between;
   padding:2px 4px env(safe-area-inset-bottom,4px);
+  transition: none;
+}
+
+/* מצב סיבוב ידני כפוי דרך הכפתור הצף */
+body.force-landscape {
+  flex-direction: row !important;
+  flex-wrap: wrap !important;
+  align-items: flex-start !important;
+  width: 100vw !important;
+  height: 100dvh !important;
+  padding: 0 !important;
+}
+body.force-landscape .header, body.force-landscape .color-bar, body.force-landscape .dbg {
+  width: 100% !important;
+}
+body.force-landscape .top-info-row {
+  justify-content: center !important;
+  gap: 40px !important;
+  margin-top: 0 !important;
+}
+body.force-landscape .current-time {
+  transform: scaleX(0.82) !important;
+}
+body.force-landscape .cards-container {
+  flex-direction: row !important;
+  gap: 6px !important;
+  height: calc(100dvh - 2px) !important;
+  width: 100% !important;
+  padding: 0 6px !important;
+  align-items: center !important;
+  margin-top: -72px !important;
+}
+body.force-landscape .card-hanetz {
+  flex: 1 !important;
+  justify-content: center !important;
+  align-items: center !important;
+  padding: 2px 6px !important;
+  margin: 0 !important;
+  height: auto !important;
+  max-height: 72% !important;
+}
+body.force-landscape .card-hanetz .hanetz-time { display: none !important; }
+body.force-landscape .inline-hanetz { display: block !important; }
+body.force-landscape .heb-date { font-size: min(2.2vw, 12px) !important; }
+body.force-landscape .current-time, body.force-landscape .inline-hanetz-time {
+  font-size: min(18vw, 24dvh) !important;
+}
+body.force-landscape .hanetz-cd {
+  font-size: min(33vw, 60dvh) !important;
+  line-height: 0.9 !important;
+  margin-top: 0 !important;
+  transform: scaleX(0.82) !important;
 }
 
 /* מעטפת סימולטור למחשב */
@@ -43,7 +95,7 @@ body.simulate-mobile{
   right: 20px;
   width: 48px;
   height: 48px;
-  background: rgba(26, 18, 0, 0.85);
+  background: rgba(26, 18, 0, 0.9);
   border: 2px solid var(--gold);
   border-radius: 50%;
   color: var(--gold);
@@ -52,9 +104,8 @@ body.simulate-mobile{
   align-items: center;
   justify-content: center;
   cursor: pointer;
-  z-index: 999;
-  box-shadow: 0 4px 12px rgba(0,0,0,0.5);
-  transition: transform 0.2s, background 0.2s;
+  z-index: 99999;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.6);
   user-select: none;
   -webkit-tap-highlight-color: transparent;
 }
@@ -212,53 +263,15 @@ body.simulate-mobile{
 .db.reset-app{background:#3a1010;border-color:#8a2020;color:#ff9090;font-weight:bold;}
 .db.force-refresh{background:#003a20;border-color:#008a40;color:#90ffc0;font-weight:bold;}
 .db.sim-btn{background:#00203a;border-color:#005a90;color:#90d0ff;font-weight:bold;}
-
-/* מצב אופקי (אוכלט אוטומטית או עקב לחיצה על כפתור סיבוב) */
-@media(orientation:landscape){
-  body{
-    flex-direction:row;flex-wrap:wrap;align-items:flex-start;
-    padding:0;width:100vw;height:100dvh;
-  }
-  body.simulate-mobile{max-width:none;max-height:none;border:none;border-radius:0;box-shadow:none;margin-top:0;}
-  .header,.color-bar,.dbg{width:100%;}
-  .top-info-row{justify-content:center;gap:40px;margin-top:0;}
-  .current-time{transform:scaleX(0.82) !important;}
-  .cards-container{
-    flex-direction:row;gap:6px;
-    height:calc(100dvh - 2px);width:100%;padding:0 6px;
-    align-items:center;
-    margin-top:-72px;
-  }
-  .card-hanetz{
-    flex:1;
-    justify-content:center;
-    align-items:center;
-    padding:2px 6px;
-    margin:0;
-    height:auto;
-    max-height:72%;
-  }
-  .card-hanetz .hanetz-time{display:none;}
-  .inline-hanetz{display:block;}
-  .clock-mode{width:100vw;height:100dvh;}
-  .heb-date{font-size:min(2.2vw,12px);}
-  .current-time,.inline-hanetz-time{font-size:min(18vw, 24dvh) !important;}
-  .hanetz-cd{
-    font-size:min(33vw, 60dvh) !important;
-    line-height:0.9;
-    margin-top:0;
-    transform:scaleX(0.82) !important;
-  }
-}
 </style>
 </head>
 <body>
 
-<!-- כפתור צף לסיבוב מהיר -->
-<div class="floating-rotate-btn" onclick="toggleLandscapeMode()" title="סובב מסך">⟳</div>
+<!-- כפתור צף לסיבוב מהיר (בסגנון Zoom) -->
+<div class="floating-rotate-btn" onclick="toggleManualRotate()" title="סובב מסך">⟳</div>
 
 <div class="header" id="hdrEl">
-  <div class="version-badge" onclick="toggleDbg()">v78.57 🔧</div>
+  <div class="version-badge" onclick="toggleDbg()">v78.58 🔧</div>
   <div class="heb-date" id="hebDate">טוען...</div>
   <div class="greg-date" id="gregDate"></div>
   
@@ -284,7 +297,7 @@ body.simulate-mobile{
 </div>
 
 <div class="clock-mode" id="clockMode">
-  <div class="version-badge" style="position:absolute;top:4px;left:4px;" onclick="toggleDbg()">v78.57 🔧</div>
+  <div class="version-badge" style="position:absolute;top:4px;left:4px;" onclick="toggleDbg()">v78.58 🔧</div>
   <div class="clock-live-time" id="segCanvas">--:--:--</div>
   <div class="clock-date" id="clockDate"></div>
   <div class="clock-tomorrow" id="clockTomorrow"></div>
@@ -642,17 +655,9 @@ function toggleMobileSimulator(){
   document.body.classList.toggle('simulate-mobile');
 }
 
-/* סיבוב מהיר חלק בלי מסך שחור על ידי פתיחת מצב אופקי אוטומטי */
-function toggleLandscapeMode(){
-  if(screen.orientation && screen.orientation.lock){
-    screen.orientation.lock('landscape').catch(() => {
-      // אם הנעילה נחסמת על ידי הדפדפן, נשען על מעבר אוטומטי למצב מחווה / סיבוב בסיסי
-      alert('הדפדפן חוסם נעילת כיוון אוטומטית. סובב את המכשיר פיזית או השתמש בסימולטור.');
-    });
-  } else {
-    // פתרון גיבוי: מעבר למצב סיבוב או פתיחת מצב מלא
-    alert('נעילת מסך חומרתית פעילה. מומלץ להשתמש בסיבוב האוטומטי של המכשיר או בכפתור הסימולטור.');
-  }
+/* הפעלת מצב אופקי ידני בלחיצה על הכפתור הצף – חלק לחלוטין וללא מסך שחור */
+function toggleManualRotate(){
+  document.body.classList.toggle('force-landscape');
 }
 
 async function forceRefreshApp(){

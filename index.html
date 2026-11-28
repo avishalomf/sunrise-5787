@@ -1,4 +1,4 @@
-<!-- גרסת אפליקציה: v78.58 -->
+<!-- גרסת אפליקציה: v78.59 -->
 <!DOCTYPE html>
 <html dir="rtl" lang="he">
 <head>
@@ -17,29 +17,38 @@
 body{
   background:var(--bg);color:#fff;
   font-family:'Segoe UI',Arial,sans-serif;
-  height:100dvh;overflow:hidden;
+  height:100dvh;width:100vw;overflow:hidden;
   display:flex;flex-direction:column;
   align-items:center;justify-content:space-between;
   padding:2px 4px env(safe-area-inset-bottom,4px);
-  transition: none;
 }
 
-/* מצב סיבוב ידני כפוי דרך הכפתור הצף */
+/* ── סיבוב אמיתי ב-90 מעלות לטלפון (בסגנון Zoom) ללא מסך שחור ── */
 body.force-landscape {
+  position: fixed !important;
+  top: 50% !important;
+  left: 50% !important;
+  width: 100dvh !important;
+  height: 100vw !important;
+  transform: translate(-50%, -50%) rotate(90deg) !important;
+  transform-origin: center center !important;
   flex-direction: row !important;
   flex-wrap: wrap !important;
   align-items: flex-start !important;
-  width: 100vw !important;
-  height: 100dvh !important;
   padding: 0 !important;
+  overflow: hidden !important;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
 }
-body.force-landscape .header, body.force-landscape .color-bar, body.force-landscape .dbg {
+body.force-landscape .header,
+body.force-landscape .color-bar,
+body.force-landscape .dbg {
   width: 100% !important;
 }
 body.force-landscape .top-info-row {
   justify-content: center !important;
-  gap: 40px !important;
-  margin-top: 0 !important;
+  gap: 35px !important;
+  margin-top: 2px !important;
 }
 body.force-landscape .current-time {
   transform: scaleX(0.82) !important;
@@ -47,11 +56,11 @@ body.force-landscape .current-time {
 body.force-landscape .cards-container {
   flex-direction: row !important;
   gap: 6px !important;
-  height: calc(100dvh - 2px) !important;
+  height: calc(100vw - 4px) !important;
   width: 100% !important;
-  padding: 0 6px !important;
+  padding: 0 8px !important;
   align-items: center !important;
-  margin-top: -72px !important;
+  margin-top: -55px !important;
 }
 body.force-landscape .card-hanetz {
   flex: 1 !important;
@@ -60,54 +69,50 @@ body.force-landscape .card-hanetz {
   padding: 2px 6px !important;
   margin: 0 !important;
   height: auto !important;
-  max-height: 72% !important;
+  max-height: 74% !important;
 }
 body.force-landscape .card-hanetz .hanetz-time { display: none !important; }
 body.force-landscape .inline-hanetz { display: block !important; }
-body.force-landscape .heb-date { font-size: min(2.2vw, 12px) !important; }
-body.force-landscape .current-time, body.force-landscape .inline-hanetz-time {
-  font-size: min(18vw, 24dvh) !important;
+body.force-landscape .heb-date { font-size: 12px !important; }
+body.force-landscape .current-time,
+body.force-landscape .inline-hanetz-time {
+  font-size: min(16vw, 22dvh) !important;
 }
 body.force-landscape .hanetz-cd {
-  font-size: min(33vw, 60dvh) !important;
+  font-size: min(30vw, 54dvh) !important;
   line-height: 0.9 !important;
   margin-top: 0 !important;
   transform: scaleX(0.82) !important;
 }
-
-/* מעטפת סימולטור למחשב */
-body.simulate-mobile{
-  max-width: 412px;
-  max-height: 840px;
-  margin: auto;
-  border: 12px solid #222;
-  border-radius: 36px;
-  box-shadow: 0 0 40px rgba(0,0,0,0.8);
-  position: relative;
-  overflow: hidden;
-  margin-top: calc((100dvh - 860px) / 2);
+body.force-landscape .clock-mode {
+  width: 100dvh !important;
+  height: 100vw !important;
+}
+body.force-landscape .clock-live-time {
+  font-size: min(28vw, 52dvh) !important;
 }
 
-/* ── כפתור צף לסיבוב מהיר (בסגנון Zoom) ── */
+/* ── כפתור צף קטן בפינה (בסגנון Zoom) ── */
 .floating-rotate-btn{
   position: fixed;
-  bottom: 20px;
-  right: 20px;
-  width: 48px;
-  height: 48px;
-  background: rgba(26, 18, 0, 0.9);
-  border: 2px solid var(--gold);
+  bottom: 18px;
+  right: 18px;
+  width: 44px;
+  height: 44px;
+  background: rgba(26, 18, 0, 0.88);
+  border: 1.5px solid var(--gold);
   border-radius: 50%;
   color: var(--gold);
-  font-size: 22px;
+  font-size: 20px;
   display: flex;
   align-items: center;
   justify-content: center;
   cursor: pointer;
-  z-index: 99999;
-  box-shadow: 0 4px 12px rgba(0,0,0,0.6);
+  z-index: 2147483647;
+  box-shadow: 0 3px 10px rgba(0,0,0,0.6);
   user-select: none;
   -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
 }
 .floating-rotate-btn:active {
   transform: scale(0.9);
@@ -262,16 +267,51 @@ body.simulate-mobile{
 }
 .db.reset-app{background:#3a1010;border-color:#8a2020;color:#ff9090;font-weight:bold;}
 .db.force-refresh{background:#003a20;border-color:#008a40;color:#90ffc0;font-weight:bold;}
-.db.sim-btn{background:#00203a;border-color:#005a90;color:#90d0ff;font-weight:bold;}
+
+/* סיבוב פיזי טבעי של הטלפון */
+@media(orientation:landscape){
+  body{
+    flex-direction:row;flex-wrap:wrap;align-items:flex-start;
+    padding:0;width:100vw;height:100dvh;
+  }
+  .header,.color-bar,.dbg{width:100%;}
+  .top-info-row{justify-content:center;gap:40px;margin-top:0;}
+  .current-time{transform:scaleX(0.82) !important;}
+  .cards-container{
+    flex-direction:row;gap:6px;
+    height:calc(100dvh - 2px);width:100%;padding:0 6px;
+    align-items:center;
+    margin-top:-72px;
+  }
+  .card-hanetz{
+    flex:1;
+    justify-content:center;
+    align-items:center;
+    padding:2px 6px;
+    margin:0;
+    height:auto;
+    max-height:72%;
+  }
+  .card-hanetz .hanetz-time{display:none;}
+  .inline-hanetz{display:block;}
+  .clock-mode{width:100vw;height:100dvh;}
+  .heb-date{font-size:min(2.2vw,12px);}
+  .current-time,.inline-hanetz-time{font-size:min(18vw, 24dvh) !important;}
+  .hanetz-cd{
+    font-size:min(33vw, 60dvh) !important;
+    line-height:0.9;
+    margin-top:0;
+    transform:scaleX(0.82) !important;
+  }
+}
 </style>
 </head>
 <body>
 
-<!-- כפתור צף לסיבוב מהיר (בסגנון Zoom) -->
-<div class="floating-rotate-btn" id="rotateBtn" title="סובב מסך">⟳</div>
+<button type="button" class="floating-rotate-btn" id="rotateBtn" aria-label="סובב מסך">⟳</button>
 
 <div class="header" id="hdrEl">
-  <div class="version-badge" onclick="toggleDbg()">v78.58 🔧</div>
+  <div class="version-badge" onclick="toggleDbg()">v78.59 🔧</div>
   <div class="heb-date" id="hebDate">טוען...</div>
   <div class="greg-date" id="gregDate"></div>
   
@@ -297,7 +337,7 @@ body.simulate-mobile{
 </div>
 
 <div class="clock-mode" id="clockMode">
-  <div class="version-badge" style="position:absolute;top:4px;left:4px;" onclick="toggleDbg()">v78.58 🔧</div>
+  <div class="version-badge" style="position:absolute;top:4px;left:4px;" onclick="toggleDbg()">v78.59 🔧</div>
   <div class="clock-live-time" id="segCanvas">--:--:--</div>
   <div class="clock-date" id="clockDate"></div>
   <div class="clock-tomorrow" id="clockTomorrow"></div>
@@ -328,7 +368,6 @@ body.simulate-mobile{
     <button class="db force-refresh" onclick="forceRefreshApp()">⚡ ריענון מטמון</button>
     <button class="db reset-app" onclick="resetAppCompletely()">🗑️ איפוס</button>
     <button class="db" onclick="exitFS()">יציאה ממסך מלא</button>
-    <button class="db sim-btn" onclick="toggleMobileSimulator()">📱 סימולטור</button>
     <button class="db" onclick="document.getElementById('dbg').classList.remove('open')">סגור</button>
   </div>
 </div>
@@ -466,14 +505,14 @@ applyTheme(currentTheme);
 let hideTimer=null;
 let hideTimerMain=null;
 document.getElementById('clockMode').addEventListener('click', e=>{
-  if(e.target.classList.contains('color-dot')||e.target.closest('.version-badge')||e.target.classList.contains('floating-rotate-btn')) return;
+  if(e.target.classList.contains('color-dot')||e.target.closest('.version-badge')||e.target.closest('#rotateBtn')) return;
   const bar = document.getElementById('colorBarClock');
   bar.style.opacity='1';
   clearTimeout(hideTimer);
   hideTimer = setTimeout(()=>{ bar.style.opacity='0'; }, 3000);
 });
 document.body.addEventListener('click', e=>{
-  if(e.target.classList.contains('color-dot')||e.target.closest('#clockMode')||e.target.closest('#dbg')||e.target.closest('.version-badge')||e.target.classList.contains('floating-rotate-btn')) return;
+  if(e.target.classList.contains('color-dot')||e.target.closest('#clockMode')||e.target.closest('#dbg')||e.target.closest('.version-badge')||e.target.closest('#rotateBtn')) return;
   const bar = document.getElementById('colorBar');
   bar.style.opacity='1';
   clearTimeout(hideTimerMain);
@@ -632,13 +671,6 @@ document.addEventListener('visibilitychange', async () => {
   }
 });
 
-function goFS(){
-  const e=document.documentElement;
-  (e.requestFullscreen||e.webkitRequestFullscreen||e.mozRequestFullScreen||function(){}
-  ).call(e);
-}
-document.addEventListener('click',goFS,{once:true});
-
 let pt=null, tapC=0, tapT=null;
 function toggleDbg(){
   const dbg = document.getElementById('dbg');
@@ -651,14 +683,13 @@ function toggleDbg(){
   }
 }
 
-function toggleMobileSimulator(){
-  document.body.classList.toggle('simulate-mobile');
-}
-
-/* הפעלת מצב אופקי ידני בלחיצה על הכפתור הצף – חלק לחלוטין וללא מסך שחור */
-function toggleManualRotate(){
+/* כפתור צף לסיבוב 90 מעלות בטלפון */
+const rotateBtn = document.getElementById('rotateBtn');
+rotateBtn.addEventListener('click', function(e) {
+  e.preventDefault();
+  e.stopPropagation();
   document.body.classList.toggle('force-landscape');
-}
+});
 
 async function forceRefreshApp(){
   try{
@@ -692,20 +723,20 @@ async function resetAppCompletely(){
 }
 
 document.addEventListener('touchstart', e=>{
-  if(e.target.classList.contains('color-dot')||e.target.classList.contains('db')||e.target.closest('.version-badge')||e.target.classList.contains('floating-rotate-btn')) return;
+  if(e.target.classList.contains('color-dot')||e.target.classList.contains('db')||e.target.closest('.version-badge')||e.target.closest('#rotateBtn')) return;
   pt = setTimeout(toggleDbg, 800);
 }, {passive:true});
 document.addEventListener('touchend', ()=>clearTimeout(pt), {passive:true});
 document.addEventListener('touchmove', ()=>clearTimeout(pt), {passive:true});
 
 document.addEventListener('mousedown', e=>{
-  if(e.target.classList.contains('color-dot')||e.target.classList.contains('db')||e.target.closest('.version-badge')||e.target.classList.contains('floating-rotate-btn')) return;
+  if(e.target.classList.contains('color-dot')||e.target.classList.contains('db')||e.target.closest('.version-badge')||e.target.closest('#rotateBtn')) return;
   pt = setTimeout(toggleDbg, 800);
 });
 document.addEventListener('mouseup', ()=>clearTimeout(pt));
 
 document.addEventListener('click', e=>{
-  if(e.target.classList.contains('db') || e.target.closest('#dbg') || e.target.closest('.version-badge') || e.target.classList.contains('floating-rotate-btn')) return;
+  if(e.target.classList.contains('db') || e.target.closest('#dbg') || e.target.closest('.version-badge') || e.target.closest('#rotateBtn')) return;
   tapC++; clearTimeout(tapT);
   tapT = setTimeout(()=>tapC=0, 600);
   if(tapC>=3){ tapC=0; toggleDbg(); }
@@ -792,15 +823,3 @@ if('serviceWorker' in navigator){
 </script>
 </body>
 </html>
-
-
-document.getElementById('rotateBtn').addEventListener('click', function(e) {
-  e.stopPropagation();
-  document.body.classList.toggle('force-landscape');
-});
-
-document.getElementById('rotateBtn').addEventListener('touchend', function(e) {
-  e.preventDefault();
-  e.stopPropagation();
-  document.body.classList.toggle('force-landscape');
-}, {passive: false});

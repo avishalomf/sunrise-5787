@@ -268,7 +268,7 @@ body.simulate-mobile{
 <body>
 
 <!-- כפתור צף לסיבוב מהיר (בסגנון Zoom) -->
-<div class="floating-rotate-btn" onclick="toggleManualRotate()" title="סובב מסך">⟳</div>
+<div class="floating-rotate-btn" id="rotateBtn" title="סובב מסך">⟳</div>
 
 <div class="header" id="hdrEl">
   <div class="version-badge" onclick="toggleDbg()">v78.58 🔧</div>
@@ -792,3 +792,15 @@ if('serviceWorker' in navigator){
 </script>
 </body>
 </html>
+
+
+document.getElementById('rotateBtn').addEventListener('click', function(e) {
+  e.stopPropagation();
+  document.body.classList.toggle('force-landscape');
+});
+
+document.getElementById('rotateBtn').addEventListener('touchend', function(e) {
+  e.preventDefault();
+  e.stopPropagation();
+  document.body.classList.toggle('force-landscape');
+}, {passive: false});

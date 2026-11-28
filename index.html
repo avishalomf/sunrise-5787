@@ -1,4 +1,4 @@
-<!-- גרסת אפליקציה: v78.59 -->
+<!-- גרסת אפליקציה: v78.60 -->
 <!DOCTYPE html>
 <html dir="rtl" lang="he">
 <head>
@@ -23,7 +23,7 @@ body{
   padding:2px 4px env(safe-area-inset-bottom,4px);
 }
 
-/* ── סיבוב אמיתי ב-90 מעלות לטלפון (בסגנון Zoom) ללא מסך שחור ── */
+/* ── סיבוב 90 מעלות אמיתי לטלפון (בסגנון Zoom) ── */
 body.force-landscape {
   position: fixed !important;
   top: 50% !important;
@@ -51,45 +51,46 @@ body.force-landscape .top-info-row {
   margin-top: 2px !important;
 }
 body.force-landscape .current-time {
-  transform: scaleX(0.82) !important;
+  transform: scaleX(0.85) !important;
 }
 body.force-landscape .cards-container {
   flex-direction: row !important;
-  gap: 6px !important;
+  gap: 8px !important;
   height: calc(100vw - 4px) !important;
   width: 100% !important;
   padding: 0 8px !important;
   align-items: center !important;
-  margin-top: -55px !important;
+  margin-top: -45px !important;
 }
 body.force-landscape .card-hanetz {
   flex: 1 !important;
   justify-content: center !important;
   align-items: center !important;
-  padding: 2px 6px !important;
+  padding: 4px 6px !important;
   margin: 0 !important;
   height: auto !important;
-  max-height: 74% !important;
+  max-height: 80% !important;
 }
 body.force-landscape .card-hanetz .hanetz-time { display: none !important; }
 body.force-landscape .inline-hanetz { display: block !important; }
-body.force-landscape .heb-date { font-size: 12px !important; }
+body.force-landscape .heb-date { font-size: 15px !important; }
+body.force-landscape .greg-date { font-size: 11px !important; }
 body.force-landscape .current-time,
 body.force-landscape .inline-hanetz-time {
-  font-size: min(16vw, 22dvh) !important;
+  font-size: min(18vw, 25dvh) !important;
 }
 body.force-landscape .hanetz-cd {
-  font-size: min(30vw, 54dvh) !important;
-  line-height: 0.9 !important;
+  font-size: min(34vw, 62dvh) !important;
+  line-height: 0.88 !important;
   margin-top: 0 !important;
-  transform: scaleX(0.82) !important;
+  transform: scaleX(0.85) !important;
 }
 body.force-landscape .clock-mode {
   width: 100dvh !important;
   height: 100vw !important;
 }
 body.force-landscape .clock-live-time {
-  font-size: min(28vw, 52dvh) !important;
+  font-size: min(32vw, 58dvh) !important;
 }
 
 /* ── כפתור צף קטן בפינה (בסגנון Zoom) ── */
@@ -118,37 +119,40 @@ body.force-landscape .clock-live-time {
   transform: scale(0.9);
 }
 
-/* ── HEADER & TOP SECTION ── */
+/* ── HEADER & TOP SECTION (הגדלת טקסטים ותאריכים) ── */
 .header{
   width:100%;text-align:center;
   user-select:none;flex-shrink:0;position:relative;
+  padding-top:2px;
 }
 .heb-date{
-  font-size:min(3.5vw,13px);font-weight:900;letter-spacing:1px;
+  font-size:min(4.8vw, 17px);font-weight:900;letter-spacing:1px;
   background:linear-gradient(135deg,var(--gold),var(--amber));
   -webkit-background-clip:text;-webkit-text-fill-color:transparent;
 }
-.greg-date{font-size:8px;color:#998;margin-top:0px;}
+.greg-date{
+  font-size:min(3.2vw, 12px);color:#ccb;font-weight:700;margin-top:1px;
+}
 
 .top-info-row{
-  display:flex;align-items:center;justify-content:center;width:100%;gap:15px;margin-top:1px;
+  display:flex;align-items:center;justify-content:center;width:100%;gap:20px;margin-top:2px;
 }
 
 .sec-label{
-  font-size:min(2.5vw,10px);color:var(--gold);opacity:.9;
-  letter-spacing:1px;font-weight:800;
-  text-align:center;line-height:1;margin-bottom:1px;
+  font-size:min(3.5vw, 13px);color:var(--gold);opacity:.95;
+  letter-spacing:1px;font-weight:900;
+  text-align:center;line-height:1;margin-bottom:2px;
 }
 
 .card-current{
   text-align:center;flex-shrink:0;margin:0;
 }
 .current-time{
-  font-size:min(15vw, 19dvh);font-weight:900;
+  font-size:min(18vw, 22dvh);font-weight:900;
   color:var(--cream);font-variant-numeric:tabular-nums;
   line-height:1;letter-spacing:-2px;
-  transform: scaleX(0.78) translateX(24px);
-  text-shadow:0 0 20px rgba(255,248,232,.2);
+  transform: scaleX(0.82) translateX(20px);
+  text-shadow:0 0 20px rgba(255,248,232,.25);
 }
 
 .version-badge{
@@ -163,15 +167,15 @@ body.force-landscape .clock-live-time {
   width:100%;flex-grow:1;
   display:flex;flex-direction:column;
   justify-content:center;align-items:center;min-height:0;
-  padding:1px 0;
+  padding:2px 0;
 }
 
-/* מצב אנכי */
+/* מצב אנכי (הגדלת כותרות וספרות) */
 .card-hanetz{
-  width:100%;border-radius:8px;
+  width:100%;border-radius:10px;
   background:linear-gradient(145deg,var(--card2),#0e0900);
   border:2px solid var(--border2);
-  padding:2px 6px;
+  padding:4px 8px;
   display:flex;flex-direction:column;
   align-items:center;justify-content:center;
   transition:border-color .5s,box-shadow .5s;
@@ -182,35 +186,35 @@ body.force-landscape .clock-live-time {
   box-shadow:0 0 30px rgba(255,208,96,.3);
 }
 .hanetz-label{
-  font-size:min(2.5vw,10px);color:var(--gold);opacity:.85;
-  letter-spacing:1px;font-weight:800;
-  text-align:center;line-height:1;margin-bottom:1px;
+  font-size:min(3.8vw, 14px);color:var(--gold);opacity:.95;
+  letter-spacing:1px;font-weight:900;
+  text-align:center;line-height:1.1;margin-bottom:2px;
 }
 .hanetz-time{
-  font-size:min(15vw, 19dvh);font-weight:900;
+  font-size:min(18vw, 22dvh);font-weight:900;
   color:var(--gold);font-variant-numeric:tabular-nums;
   line-height:1;margin-bottom:0;letter-spacing:-2px;
-  transform: scaleX(0.78) translateX(24px);
+  transform: scaleX(0.82) translateX(20px);
 }
 .hanetz-cd{
-  font-size:min(32vw, 44dvh);font-weight:900;
+  font-size:min(37vw, 50dvh);font-weight:900;
   font-variant-numeric:tabular-nums;
   background:linear-gradient(135deg,var(--cream),var(--gold));
   -webkit-background-clip:text;-webkit-text-fill-color:transparent;
   line-height:0.85;letter-spacing:-3px;
-  transform: scaleX(0.78) translateX(24px);
+  transform: scaleX(0.82) translateX(20px);
 }
 .hanetz-cd.minus{
   background:linear-gradient(135deg,#ff9090,#ff4040);
   -webkit-background-clip:text;-webkit-text-fill-color:transparent;
 }
-.attr{font-size:6px;color:#3a2815;position:absolute;bottom:1px;right:4px;}
+.attr{font-size:7px;color:#4a3820;position:absolute;bottom:2px;right:6px;}
 
 .inline-hanetz{
   display:none;text-align:center;
 }
 .inline-hanetz-time{
-  font-size:min(14vw, 18dvh);font-weight:900;
+  font-size:min(16vw, 20dvh);font-weight:900;
   color:var(--gold);font-variant-numeric:tabular-nums;
   line-height:1;letter-spacing:-1px;
   text-shadow:0 0 20px rgba(255,208,96,.4);
@@ -219,32 +223,32 @@ body.force-landscape .clock-live-time {
 .clock-mode{
   display:none;position:fixed;inset:0;
   flex-direction:column;align-items:center;justify-content:center;
-  background:var(--bg);z-index:100;gap:2px;
+  background:var(--bg);z-index:100;gap:4px;
   width:100vw;height:100dvh;padding:4px;
 }
 .clock-mode.show{display:flex;}
 
 .clock-live-time{
-  font-size:min(32vw, 58dvh);font-weight:900;font-variant-numeric:tabular-nums;
+  font-size:min(35vw, 62dvh);font-weight:900;font-variant-numeric:tabular-nums;
   letter-spacing:-3px;color:var(--gold);font-family:'Segoe UI',Arial,sans-serif;
   text-align:center;width:100%;line-height:1;
-  transform: scaleX(0.78) translateX(24px);
+  transform: scaleX(0.82) translateX(20px);
   text-shadow:0 0 35px rgba(255,208,96,0.35);
 }
-.clock-date{font-size:min(8vw,30px);color:#ccc;font-weight:700;text-align:center;}
-.clock-tomorrow{font-size:min(7vw,28px);color:#999;text-align:center;}
+.clock-date{font-size:min(9vw, 32px);color:#ddd;font-weight:800;text-align:center;}
+.clock-tomorrow{font-size:min(8vw, 30px);color:#aaa;text-align:center;font-weight:700;}
 .clock-tomorrow span{color:var(--gold);}
 
 .color-bar{
-  display:flex;gap:6px;justify-content:center;
-  flex-shrink:0;padding:2px 0;
+  display:flex;gap:8px;justify-content:center;
+  flex-shrink:0;padding:3px 0;
 }
 .color-dot{
-  width:14px;height:14px;border-radius:50%;
+  width:16px;height:16px;border-radius:50%;
   cursor:pointer;border:2px solid transparent;
   transition:border-color .2s,transform .2s;
 }
-.color-dot.active{border-color:#fff;transform:scale(1.2);}
+.color-dot.active{border-color:#fff;transform:scale(1.25);}
 
 .dbg{
   display:none;position:fixed;bottom:0;left:0;right:0;
@@ -268,40 +272,41 @@ body.force-landscape .clock-live-time {
 .db.reset-app{background:#3a1010;border-color:#8a2020;color:#ff9090;font-weight:bold;}
 .db.force-refresh{background:#003a20;border-color:#008a40;color:#90ffc0;font-weight:bold;}
 
-/* סיבוב פיזי טבעי של הטלפון */
+/* מצב אופקי טבעי של הטלפון */
 @media(orientation:landscape){
   body{
     flex-direction:row;flex-wrap:wrap;align-items:flex-start;
     padding:0;width:100vw;height:100dvh;
   }
   .header,.color-bar,.dbg{width:100%;}
-  .top-info-row{justify-content:center;gap:40px;margin-top:0;}
-  .current-time{transform:scaleX(0.82) !important;}
+  .top-info-row{justify-content:center;gap:45px;margin-top:0;}
+  .current-time{transform:scaleX(0.85) !important;}
   .cards-container{
-    flex-direction:row;gap:6px;
-    height:calc(100dvh - 2px);width:100%;padding:0 6px;
+    flex-direction:row;gap:8px;
+    height:calc(100dvh - 2px);width:100%;padding:0 8px;
     align-items:center;
-    margin-top:-72px;
+    margin-top:-60px;
   }
   .card-hanetz{
     flex:1;
     justify-content:center;
     align-items:center;
-    padding:2px 6px;
+    padding:4px 6px;
     margin:0;
     height:auto;
-    max-height:72%;
+    max-height:78%;
   }
   .card-hanetz .hanetz-time{display:none;}
   .inline-hanetz{display:block;}
   .clock-mode{width:100vw;height:100dvh;}
-  .heb-date{font-size:min(2.2vw,12px);}
-  .current-time,.inline-hanetz-time{font-size:min(18vw, 24dvh) !important;}
+  .heb-date{font-size:min(2.5vw, 14px);}
+  .greg-date{font-size:min(1.8vw, 10px);}
+  .current-time,.inline-hanetz-time{font-size:min(20vw, 26dvh) !important;}
   .hanetz-cd{
-    font-size:min(33vw, 60dvh) !important;
-    line-height:0.9;
+    font-size:min(35vw, 64dvh) !important;
+    line-height:0.88;
     margin-top:0;
-    transform:scaleX(0.82) !important;
+    transform:scaleX(0.85) !important;
   }
 }
 </style>
@@ -311,7 +316,7 @@ body.force-landscape .clock-live-time {
 <button type="button" class="floating-rotate-btn" id="rotateBtn" aria-label="סובב מסך">⟳</button>
 
 <div class="header" id="hdrEl">
-  <div class="version-badge" onclick="toggleDbg()">v78.59 🔧</div>
+  <div class="version-badge" onclick="toggleDbg()">v78.60 🔧</div>
   <div class="heb-date" id="hebDate">טוען...</div>
   <div class="greg-date" id="gregDate"></div>
   
@@ -337,7 +342,7 @@ body.force-landscape .clock-live-time {
 </div>
 
 <div class="clock-mode" id="clockMode">
-  <div class="version-badge" style="position:absolute;top:4px;left:4px;" onclick="toggleDbg()">v78.59 🔧</div>
+  <div class="version-badge" style="position:absolute;top:4px;left:4px;" onclick="toggleDbg()">v78.60 🔧</div>
   <div class="clock-live-time" id="segCanvas">--:--:--</div>
   <div class="clock-date" id="clockDate"></div>
   <div class="clock-tomorrow" id="clockTomorrow"></div>

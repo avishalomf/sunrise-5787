@@ -1,4 +1,4 @@
-<!-- גרסת אפליקציה: v78.60 -->
+<!-- גרסת אפליקציה: v78.61 -->
 <!DOCTYPE html>
 <html dir="rtl" lang="he">
 <head>
@@ -51,7 +51,7 @@ body.force-landscape .top-info-row {
   margin-top: 2px !important;
 }
 body.force-landscape .current-time {
-  transform: scaleX(0.85) !important;
+  transform: scaleX(0.82) translateX(12px) !important;
 }
 body.force-landscape .cards-container {
   flex-direction: row !important;
@@ -69,7 +69,7 @@ body.force-landscape .card-hanetz {
   padding: 4px 6px !important;
   margin: 0 !important;
   height: auto !important;
-  max-height: 80% !important;
+  max-height: 78% !important;
 }
 body.force-landscape .card-hanetz .hanetz-time { display: none !important; }
 body.force-landscape .inline-hanetz { display: block !important; }
@@ -83,7 +83,7 @@ body.force-landscape .hanetz-cd {
   font-size: min(34vw, 62dvh) !important;
   line-height: 0.88 !important;
   margin-top: 0 !important;
-  transform: scaleX(0.85) !important;
+  transform: scaleX(0.82) translateX(12px) !important;
 }
 body.force-landscape .clock-mode {
   width: 100dvh !important;
@@ -91,6 +91,7 @@ body.force-landscape .clock-mode {
 }
 body.force-landscape .clock-live-time {
   font-size: min(32vw, 58dvh) !important;
+  transform: scaleX(0.82) translateX(12px) !important;
 }
 
 /* ── כפתור צף קטן בפינה (בסגנון Zoom) ── */
@@ -119,19 +120,19 @@ body.force-landscape .clock-live-time {
   transform: scale(0.9);
 }
 
-/* ── HEADER & TOP SECTION (הגדלת טקסטים ותאריכים) ── */
+/* ── HEADER & TOP SECTION ── */
 .header{
   width:100%;text-align:center;
   user-select:none;flex-shrink:0;position:relative;
   padding-top:2px;
 }
 .heb-date{
-  font-size:min(4.8vw, 17px);font-weight:900;letter-spacing:1px;
+  font-size:min(4.5vw, 16px);font-weight:900;letter-spacing:1px;
   background:linear-gradient(135deg,var(--gold),var(--amber));
   -webkit-background-clip:text;-webkit-text-fill-color:transparent;
 }
 .greg-date{
-  font-size:min(3.2vw, 12px);color:#ccb;font-weight:700;margin-top:1px;
+  font-size:min(3.1vw, 11px);color:#ccb;font-weight:700;margin-top:1px;
 }
 
 .top-info-row{
@@ -139,7 +140,7 @@ body.force-landscape .clock-live-time {
 }
 
 .sec-label{
-  font-size:min(3.5vw, 13px);color:var(--gold);opacity:.95;
+  font-size:min(3.3vw, 12px);color:var(--gold);opacity:.95;
   letter-spacing:1px;font-weight:900;
   text-align:center;line-height:1;margin-bottom:2px;
 }
@@ -148,10 +149,10 @@ body.force-landscape .clock-live-time {
   text-align:center;flex-shrink:0;margin:0;
 }
 .current-time{
-  font-size:min(18vw, 22dvh);font-weight:900;
+  font-size:min(15vw, 19dvh);font-weight:900;
   color:var(--cream);font-variant-numeric:tabular-nums;
   line-height:1;letter-spacing:-2px;
-  transform: scaleX(0.82) translateX(20px);
+  transform: scaleX(0.79) translateX(12px);
   text-shadow:0 0 20px rgba(255,248,232,.25);
 }
 
@@ -170,7 +171,7 @@ body.force-landscape .clock-live-time {
   padding:2px 0;
 }
 
-/* מצב אנכי (הגדלת כותרות וספרות) */
+/* מצב אנכי (הותאם למניעת גלישה) */
 .card-hanetz{
   width:100%;border-radius:10px;
   background:linear-gradient(145deg,var(--card2),#0e0900);
@@ -186,23 +187,23 @@ body.force-landscape .clock-live-time {
   box-shadow:0 0 30px rgba(255,208,96,.3);
 }
 .hanetz-label{
-  font-size:min(3.8vw, 14px);color:var(--gold);opacity:.95;
+  font-size:min(3.6vw, 13px);color:var(--gold);opacity:.95;
   letter-spacing:1px;font-weight:900;
   text-align:center;line-height:1.1;margin-bottom:2px;
 }
 .hanetz-time{
-  font-size:min(18vw, 22dvh);font-weight:900;
+  font-size:min(15vw, 19dvh);font-weight:900;
   color:var(--gold);font-variant-numeric:tabular-nums;
   line-height:1;margin-bottom:0;letter-spacing:-2px;
-  transform: scaleX(0.82) translateX(20px);
+  transform: scaleX(0.79) translateX(12px);
 }
 .hanetz-cd{
-  font-size:min(37vw, 50dvh);font-weight:900;
+  font-size:min(32vw, 44dvh);font-weight:900;
   font-variant-numeric:tabular-nums;
   background:linear-gradient(135deg,var(--cream),var(--gold));
   -webkit-background-clip:text;-webkit-text-fill-color:transparent;
   line-height:0.85;letter-spacing:-3px;
-  transform: scaleX(0.82) translateX(20px);
+  transform: scaleX(0.79) translateX(12px);
 }
 .hanetz-cd.minus{
   background:linear-gradient(135deg,#ff9090,#ff4040);
@@ -214,7 +215,7 @@ body.force-landscape .clock-live-time {
   display:none;text-align:center;
 }
 .inline-hanetz-time{
-  font-size:min(16vw, 20dvh);font-weight:900;
+  font-size:min(14vw, 18dvh);font-weight:900;
   color:var(--gold);font-variant-numeric:tabular-nums;
   line-height:1;letter-spacing:-1px;
   text-shadow:0 0 20px rgba(255,208,96,.4);
@@ -229,14 +230,14 @@ body.force-landscape .clock-live-time {
 .clock-mode.show{display:flex;}
 
 .clock-live-time{
-  font-size:min(35vw, 62dvh);font-weight:900;font-variant-numeric:tabular-nums;
+  font-size:min(32vw, 56dvh);font-weight:900;font-variant-numeric:tabular-nums;
   letter-spacing:-3px;color:var(--gold);font-family:'Segoe UI',Arial,sans-serif;
   text-align:center;width:100%;line-height:1;
-  transform: scaleX(0.82) translateX(20px);
+  transform: scaleX(0.79) translateX(12px);
   text-shadow:0 0 35px rgba(255,208,96,0.35);
 }
-.clock-date{font-size:min(9vw, 32px);color:#ddd;font-weight:800;text-align:center;}
-.clock-tomorrow{font-size:min(8vw, 30px);color:#aaa;text-align:center;font-weight:700;}
+.clock-date{font-size:min(8.5vw, 30px);color:#ddd;font-weight:800;text-align:center;}
+.clock-tomorrow{font-size:min(7.5vw, 28px);color:#aaa;text-align:center;font-weight:700;}
 .clock-tomorrow span{color:var(--gold);}
 
 .color-bar{
@@ -280,7 +281,7 @@ body.force-landscape .clock-live-time {
   }
   .header,.color-bar,.dbg{width:100%;}
   .top-info-row{justify-content:center;gap:45px;margin-top:0;}
-  .current-time{transform:scaleX(0.85) !important;}
+  .current-time{transform:scaleX(0.85) translateX(0) !important;}
   .cards-container{
     flex-direction:row;gap:8px;
     height:calc(100dvh - 2px);width:100%;padding:0 8px;
@@ -306,7 +307,7 @@ body.force-landscape .clock-live-time {
     font-size:min(35vw, 64dvh) !important;
     line-height:0.88;
     margin-top:0;
-    transform:scaleX(0.85) !important;
+    transform:scaleX(0.85) translateX(0) !important;
   }
 }
 </style>
@@ -316,7 +317,7 @@ body.force-landscape .clock-live-time {
 <button type="button" class="floating-rotate-btn" id="rotateBtn" aria-label="סובב מסך">⟳</button>
 
 <div class="header" id="hdrEl">
-  <div class="version-badge" onclick="toggleDbg()">v78.60 🔧</div>
+  <div class="version-badge" onclick="toggleDbg()">v78.61 🔧</div>
   <div class="heb-date" id="hebDate">טוען...</div>
   <div class="greg-date" id="gregDate"></div>
   
@@ -342,7 +343,7 @@ body.force-landscape .clock-live-time {
 </div>
 
 <div class="clock-mode" id="clockMode">
-  <div class="version-badge" style="position:absolute;top:4px;left:4px;" onclick="toggleDbg()">v78.60 🔧</div>
+  <div class="version-badge" style="position:absolute;top:4px;left:4px;" onclick="toggleDbg()">v78.61 🔧</div>
   <div class="clock-live-time" id="segCanvas">--:--:--</div>
   <div class="clock-date" id="clockDate"></div>
   <div class="clock-tomorrow" id="clockTomorrow"></div>
@@ -789,6 +790,7 @@ document.getElementById('dtTime').addEventListener('input', applyDebugTimeDate);
 document.getElementById('dtDate').addEventListener('change', applyDebugTimeDate);
 document.getElementById('dtTime').addEventListener('change', applyDebugTimeDate);
 
+/* כפתורי דיבוג נוספים אם צריך */
 function exitFS(){
   (document.exitFullscreen||document.webkitExitFullscreen||document.mozCancelFullScreen||function(){}).call(document);
 }

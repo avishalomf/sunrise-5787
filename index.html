@@ -1,4 +1,4 @@
-<!-- גרסת אפליקציה: v78.68 -->
+<!-- גרסת אפליקציה: v78.69 -->
 <!DOCTYPE html>
 <html dir="rtl" lang="he">
 <head>
@@ -283,9 +283,12 @@ body.force-landscape .clock-live-time {
   .header,.color-bar,.dbg{width:100%;}
   .top-info-row{justify-content:center;gap:40px;margin-top:0;}
   .current-time{
-    font-size:min(18vw, 22dvh) !important;
-    transform:scaleX(0.84) translateX(0) !important;
-  }
+  font-size:min(15vw, 19dvh);font-weight:900;
+  color:var(--cream);font-variant-numeric:tabular-nums;
+  line-height:1;letter-spacing:-2px;
+  transform: scaleX(0.79) translateX(46px); /* הגדלנו מ-36px ל-46px להזזה נוספת ימינה במצב אנכי */
+  text-shadow:0 0 20px rgba(255,248,232,.25);
+}
 .cards-container{
     flex-direction:row;gap:0;
     height:auto !important;width:100%;padding:0;

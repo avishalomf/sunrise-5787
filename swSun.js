@@ -1,38 +1,50 @@
 /* v78.69 */
-// שאר קוד ה-Service Worker הקיים שלך...
-
-const CACHE = 'sunrise-v78.54';
-const BASE = '/sunrise-5786';
+const CACHE = 'sunrise-v78.69';
+const BASE = '/sunrise-5787';
 const FILES = [
-  BASE+'/', 
-  BASE+'/index.html', 
-  BASE+'/manifest Sun.json', 
+  BASE+'/',
+  BASE+'/index.html',
+  BASE+'/manifest Sun.json',
   BASE+'/iconSun87.svg'
 ];
 
 self.addEventListener('install', e => {
   e.waitUntil(
-    caches.open(CACHE).then(c => c.addAll(FILES))
+    caches.open(CACHE).then(cache => cache.addAll(FILES))
   );
   self.skipWaiting();
 });
 
 self.addEventListener('activate', e => {
   e.waitUntil(
-    caches.keys().then(keys =>
-      Promise.all(keys.filter(k => k !== CACHE).map(k => caches.delete(k)))
-    )
+    caches.keys().then(keys => {
+      return Promise.all(
+        keys.map(key => {
+          if (key !== CACHE) {
+            return caches.delete(key);
+          }
+        })
+      );
+    }).then(() => self.clients.claim())
   );
-  self.clients.claim();
-});
-
-// Handle skip waiting message
-self.addEventListener('message', e => {
-  if(e.data && e.data.type === 'SKIP_WAITING') self.skipWaiting();
 });
 
 self.addEventListener('fetch', e => {
   e.respondWith(
-    caches.match(e.request).then(r => r || fetch(e.request).catch(() => caches.match(BASE+'/index.html')))
+    caches.match(e.request).then(cachedResponse => {
+      if (cachedResponse) {
+        return cachedResponse;
+      }
+      return fetch(e.request).then(response => {
+        return caches.open(CACHE).then(cache => {
+          cache.put(e.request, response.clone());
+          return response;
+        });
+      }).catch(() => {
+        if (e.request.mode === 'navigate') {
+          return caches.match(BASE + '/index.html');
+        }
+      });
+    })
   );
 });

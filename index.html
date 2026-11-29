@@ -1,4 +1,4 @@
-<!-- גרסת אפליקציה: v78.65 -->
+<!-- גרסת אפליקציה: v78.67 -->
 <!DOCTYPE html>
 <html dir="rtl" lang="he">
 <head>
@@ -287,9 +287,9 @@ body.force-landscape .clock-live-time {
   }
 .cards-container{
     flex-direction:row;gap:0;
-    height:calc(100dvh - 2px);width:100%;padding:0;
-    align-items:center;justify-content:center;
-    margin-top:0;
+    height:auto !important;width:100%;padding:0;
+    align-items:flex-start !important;justify-content:center;
+    margin-top:0 !important;
   }
   .card-hanetz{
     flex:1;
@@ -299,19 +299,20 @@ body.force-landscape .clock-live-time {
     padding:0 !important;
     margin:0 !important;
     height:auto !important;
-    max-height:100% !important;
+    max-height:none !important;
   }
   .card-hanetz .hanetz-time{display:none;}
   .inline-hanetz{display:block;width:100%;text-align:center;}
   .heb-date{font-size:min(2.8vw, 16px);}
   .greg-date{font-size:min(2vw, 11px);}
   .inline-hanetz-time{
-    font-size:min(18vw, 22dvh) !important;
+    font-size:min(16vw, 20dvh) !important;
+    line-height: 1 !important;
   }
   .hanetz-cd{
-    font-size:min(44vw, 75dvh) !important; /* טיימר ענק ומלא מרחב */
-    line-height:0.85;
-    margin-top:0;
+    font-size:min(38vw, 62dvh) !important; /* גודל מרשים שיושב צמוד ומאוד ברור */
+    line-height: 0.85 !important;
+    margin-top: -2px !important; /* מצמיד את הטיימר ממש שורה אחת למעלה לעבר הכותרת */
     transform:scaleX(0.84) translateX(0) !important;
   }
   .clock-mode{width:100vw;height:100dvh;}

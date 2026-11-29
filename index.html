@@ -829,9 +829,11 @@ wireDbgButtons();
 if('serviceWorker' in navigator){
   window.addEventListener('load', () => {
     navigator.serviceWorker.register('./swSun.js', {scope: './'}).then(reg => {
+      // בודק עדכון מול השרת בכל טעינה
       reg.update();
       setInterval(() => { reg.update(); }, 120000);
       
+      // אם נמצא קובץ SW חדש בשרת, מחליף אותו מיד ומרענן את הדף אוטומטית
       reg.addEventListener('updatefound', () => {
         const newWorker = reg.installing;
         newWorker.addEventListener('statechange', () => {
@@ -844,5 +846,3 @@ if('serviceWorker' in navigator){
   });
 }
 </script>
-</body>
-</html>

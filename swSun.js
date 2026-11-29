@@ -1,3 +1,6 @@
+/* v78.69 */
+// שאר קוד ה-Service Worker הקיים שלך...
+
 const CACHE = 'sunrise-v78.54';
 const BASE = '/sunrise-5786';
 const FILES = [

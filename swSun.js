@@ -1,4 +1,4 @@
-/* v78.69 */
+/* v78.71 */
 const CACHE = 'sunrise-v78.69';
 const BASE = '/sunrise-5787';
 const FILES = [

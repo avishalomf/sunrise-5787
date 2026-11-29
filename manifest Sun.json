@@ -4,7 +4,7 @@
   "description": "לוח זמני זריחה תשפ״ז — צלותיה דאברהם",
   "start_url": "./index.html",
   "scope": "./",
-  "display": "fullscreen",
+  "display": "minimal-ui"
   "background_color": "#07080f",
   "theme_color": "#07080f",
   "orientation": "any",

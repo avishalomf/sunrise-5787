@@ -285,31 +285,32 @@ body.force-landscape .clock-live-time {
     font-size:min(18vw, 22dvh) !important;
     transform:scaleX(0.84) translateX(0) !important;
   }
- .cards-container{
-    flex-direction:row;gap:8px;
-    height:calc(100dvh - 2px);width:100%;padding:0 8px;
-    align-items:center;
-    margin-top:-65px; /* הרמנו עוד קצת כלפי מעלה */
+.cards-container{
+    flex-direction:row;gap:0;
+    height:calc(100dvh - 2px);width:100%;padding:0;
+    align-items:center;justify-content:center;
+    margin-top:0;
   }
   .card-hanetz{
     flex:1;
-    justify-content:center;
-    align-items:center;
-    padding:2px 6px;
-    margin:0;
-    height:auto;
-    max-height:66%; /* צמצמנו מעט נוספת למניעת חיתוך בתחתית */
+    background:none !important;
+    border:none !important;
+    box-shadow:none !important;
+    padding:0 !important;
+    margin:0 !important;
+    height:auto !important;
+    max-height:100% !important;
   }
   .card-hanetz .hanetz-time{display:none;}
-  .inline-hanetz{display:block;}
-  .heb-date{font-size:min(2.6vw, 15px);}
-  .greg-date{font-size:min(1.9vw, 11px);}
+  .inline-hanetz{display:block;width:100%;text-align:center;}
+  .heb-date{font-size:min(2.8vw, 16px);}
+  .greg-date{font-size:min(2vw, 11px);}
   .inline-hanetz-time{
     font-size:min(18vw, 22dvh) !important;
   }
   .hanetz-cd{
-    font-size:min(33vw, 56dvh) !important;
-    line-height:0.9;
+    font-size:min(44vw, 75dvh) !important; /* טיימר ענק ומלא מרחב */
+    line-height:0.85;
     margin-top:0;
     transform:scaleX(0.84) translateX(0) !important;
   }

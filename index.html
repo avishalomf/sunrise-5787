@@ -1,4 +1,4 @@
-<!-- גרסת אפליקציה: v78.67 -->
+<!-- גרסת אפליקציה: v78.68 -->
 <!DOCTYPE html>
 <html dir="rtl" lang="he">
 <head>
@@ -149,12 +149,13 @@ body.force-landscape .clock-live-time {
   text-align:center;flex-shrink:0;margin:0;
 }
 .current-time{
-  font-size:min(15vw, 19dvh);font-weight:900;
-  color:var(--cream);font-variant-numeric:tabular-nums;
-  line-height:1;letter-spacing:-2px;
-  transform: scaleX(0.79) translateX(36px);
-  text-shadow:0 0 20px rgba(255,248,232,.25);
-}
+    font-size:min(18vw, 22dvh) !important;
+    transform:scaleX(0.84) translateX(25px) !important; /* הזזה ימינה במצב אופקי */
+  }
+  .clock-live-time{
+    font-size:min(32vw, 56dvh) !important;
+    transform:scaleX(0.84) translateX(25px) !important; /* הזזה ימינה גם במצב שעון נקי */
+  }
 
 .version-badge{
   position:absolute;top:0;left:4px;

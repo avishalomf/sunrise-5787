@@ -1,16 +1,17 @@
 {
   "name": "זריחה תשפ״ז",
   "short_name": "זריחה",
-  "description": "לוח זמני זריחה תשפ״ז — צלותיה דאברהם",
   "start_url": "./index.html",
   "scope": "./",
-  "display": "minimal-ui"
-  "background_color": "#07080f",
-  "theme_color": "#07080f",
+  "display": "standalone",
   "orientation": "any",
-  "lang": "he",
-  "dir": "rtl",
+  "background_color": "#121212",
+  "theme_color": "#121212",
   "icons": [
-    { "src": "iconSun87.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+    {
+      "src": "iconSun87.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
   ]
 }

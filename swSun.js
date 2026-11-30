@@ -1,5 +1,5 @@
 /* v78.72 */
-const CACHE = 'sunrise-v78.69';
+const CACHE = 'sunrise-v78.72';
 const BASE = '/sunrise-5787';
 const FILES = [
   BASE+'/',

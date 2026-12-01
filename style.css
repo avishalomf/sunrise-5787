@@ -12,7 +12,7 @@ body{
   padding:2px 4px env(safe-area-inset-bottom,4px);
 }
 
-/* ── סיבוב 90 מעלות אמיתי לטלפון (בסגנון Zoom) ── */
+/* ── סיבוב 90 מעלות אמיתי לטלפון (זהה לחלוטין לסיבוב הטבעי) ── */
 body.force-landscape {
   position: fixed !important;
   top: 50% !important;
@@ -23,8 +23,9 @@ body.force-landscape {
   transform-origin: center center !important;
   flex-direction: row !important;
   flex-wrap: wrap !important;
-  align-items: flex-start !important;
-  padding: 0 !important;
+  align-items: center !important;
+  justify-content: center !important;
+  padding: 0 20px !important;
   overflow: hidden !important;
   backface-visibility: hidden;
   -webkit-backface-visibility: hidden;
@@ -36,51 +37,73 @@ body.force-landscape .dbg {
 }
 body.force-landscape .top-info-row {
   justify-content: center !important;
-  gap: 35px !important;
-  margin-top: 1px !important;
-}
-body.force-landscape .current-time {
-  transform: scaleX(0.84) translateX(0) !important;
+  gap: 20px !important;
+  margin-top: 0 !important;
 }
 body.force-landscape .cards-container {
   flex-direction: row !important;
-  gap: 8px !important;
-  height: calc(100vw - 4px) !important;
+  gap: 20px !important;
+  height: 100vh !important;
   width: 100% !important;
-  padding: 0 8px !important;
+  padding: 0 20px !important;
   align-items: center !important;
-  margin-top: -28px !important;
+  justify-content: center !important;
+  margin-top: 0 !important;
 }
 body.force-landscape .card-hanetz {
   flex: 1 !important;
+  background: none !important;
+  border: none !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  height: 100% !important;
+  display: flex !important;
+  flex-direction: column !important;
   justify-content: center !important;
   align-items: center !important;
-  padding: 4px 6px !important;
-  margin: 0 !important;
-  height: auto !important;
-  max-height: 74% !important;
+  max-height: none !important;
 }
 body.force-landscape .card-hanetz .hanetz-time { display: none !important; }
-body.force-landscape .inline-hanetz { display: block !important; }
-body.force-landscape .heb-date { font-size: 14px !important; }
-body.force-landscape .greg-date { font-size: 10px !important; }
-body.force-landscape .current-time,
+body.force-landscape .inline-hanetz { display: block !important; width: 100% !important; text-align: center !important; }
+body.force-landscape .heb-date { font-size: min(3vw, 18px) !important; margin: 2px 0 !important; }
+body.force-landscape .greg-date { font-size: min(2.2vw, 13px) !important; }
+
+body.force-landscape .card-current {
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  gap: 15px !important;
+}
+body.force-landscape .sec-label {
+  writing-mode: vertical-rl !important;
+  transform: rotate(180deg) !important;
+  font-size: min(3vw, 18px) !important;
+  margin-bottom: 0 !important;
+}
+body.force-landscape .current-time {
+  font-size: min(24vw, 42dvh) !important;
+  transform: none !important;
+  line-height: 1 !important;
+}
 body.force-landscape .inline-hanetz-time {
-  font-size: min(16vw, 20dvh) !important;
+  font-size: min(18vw, 26dvh) !important;
+  line-height: 0.95 !important;
 }
 body.force-landscape .hanetz-cd {
-  font-size: min(30vw, 52dvh) !important;
-  line-height: 0.9 !important;
-  margin-top: 0 !important;
+  font-size: min(38vw, 62dvh) !important;
+  line-height: 0.85 !important;
+  margin-top: -2px !important;
   transform: scaleX(0.84) translateX(0) !important;
 }
 body.force-landscape .clock-mode {
-  width: 100dvh !important;
-  height: 100vw !important;
+  width: 100vw !important;
+  height: 100dvh !important;
 }
 body.force-landscape .clock-live-time {
-  font-size: min(29vw, 52dvh) !important;
-  transform: scaleX(0.84) translateX(0) !important;
+  font-size: min(26vw, 48dvh) !important;
+  line-height: 0.95 !important;
+  transform: scaleX(0.85) translateX(0) !important;
 }
 
 /* ── כפתור צף קטן בפינה (בסגנון Zoom) ── */
@@ -262,7 +285,7 @@ body.force-landscape .clock-live-time {
 .db.reset-app{background:#3a1010;border-color:#8a2020;color:#ff9090;font-weight:bold;}
 .db.force-refresh{background:#003a20;border-color:#008a40;color:#90ffc0;font-weight:bold;}
 
-/* === מצב אופקי (Landscape) - מקסימום גודל וסידור השעון והכותרת לצדדים בסיבוב טבעי === */
+/* === מצב אופקי טבעי (Landscape) - גדלים ענקיים ופריסה צדדית === */
 @media(orientation:landscape){
   .cards-container{
     flex-direction:row !important;gap:20px !important;
@@ -294,7 +317,6 @@ body.force-landscape .clock-live-time {
   .heb-date{font-size:min(3vw, 18px) !important;margin:2px 0 !important;}
   .greg-date{font-size:min(2.2vw, 13px) !important;}
   
-  /* סידור השעון הרגיל כך שהכותרת תהיה לצד הספרות במקום מעליהן */
   .card-current {
     display: flex !important;
     flex-direction: row !important;

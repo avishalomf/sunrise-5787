@@ -262,11 +262,11 @@ body.force-landscape .clock-live-time {
 .db.reset-app{background:#3a1010;border-color:#8a2020;color:#ff9090;font-weight:bold;}
 .db.force-refresh{background:#003a20;border-color:#008a40;color:#90ffc0;font-weight:bold;}
 
-/* === מצב אופקי (Landscape) - מקסימום גודל ומסודר === */
+/* === מצב אופקי (Landscape) - מקסימום גודל וסידור השעון והכותרת לצדדים בסיבוב טבעי === */
 @media(orientation:landscape){
   .cards-container{
-    flex-direction:row !important;gap:8px !important;
-    height:100vh !important;width:100% !important;padding:0 5px !important;
+    flex-direction:row !important;gap:20px !important;
+    height:100vh !important;width:100% !important;padding:0 20px !important;
     align-items:center !important;justify-content:center !important;
     margin-top:0 !important;
   }
@@ -294,17 +294,36 @@ body.force-landscape .clock-live-time {
   .heb-date{font-size:min(3vw, 18px) !important;margin:2px 0 !important;}
   .greg-date{font-size:min(2.2vw, 13px) !important;}
   
+  /* סידור השעון הרגיל כך שהכותרת תהיה לצד הספרות במקום מעליהן */
+  .card-current {
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    gap: 15px !important;
+  }
+  .sec-label {
+    writing-mode: vertical-rl !important;
+    transform: rotate(180deg) !important;
+    font-size: min(3vw, 18px) !important;
+    margin-bottom: 0 !important;
+  }
+  .current-time {
+    font-size: min(24vw, 42dvh) !important;
+    transform: none !important;
+    line-height: 1 !important;
+  }
+
   .inline-hanetz-time{
-    font-size:min(18vw, 26dvh) !important;
+    font-size: min(18vw, 26dvh) !important;
     line-height: 0.95 !important;
   }
   .clock-live-time{
-    font-size:min(26vw, 48dvh) !important;
+    font-size: min(26vw, 48dvh) !important;
     line-height: 0.95 !important;
     transform: scaleX(0.85) translateX(0) !important;
   }
   .hanetz-cd{
-    font-size:min(38vw, 62dvh) !important;
+    font-size: min(38vw, 62dvh) !important;
     line-height: 0.85 !important;
     margin-top: -2px !important;
     transform: scaleX(0.84) translateX(0) !important;

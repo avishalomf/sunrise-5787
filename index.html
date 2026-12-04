@@ -1,11 +1,11 @@
-
-<!-- גרסת אפליקציה: v78.72 -->
+<!-- גרסת אפליקציה: v78.73 -->
 <!DOCTYPE html>
 <html dir="rtl" lang="he">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
   <title>זריחה תשפ״ז</title>
+  <link rel="manifest" href="./manifest%20Sun.json">
   <!-- קישור דינמי שמתעדכן לבד בכל טעינה -->
   <script>document.write('<link rel="stylesheet" href="style.css?v=' + Date.now() + '">');</script>
 </head>
@@ -14,7 +14,7 @@
 <button type="button" class="floating-rotate-btn" id="rotateBtn" aria-label="סובב מסך">⟳</button>
 
 <div class="header" id="hdrEl">
-  <div class="version-badge" onclick="toggleDbg()">v78.72 🔧</div>
+  <div class="version-badge" onclick="toggleDbg()">v78.73 🔧</div>
   <div class="heb-date" id="hebDate">טוען...</div>
   <div class="greg-date" id="gregDate"></div>
   
@@ -40,7 +40,7 @@
 </div>
 
 <div class="clock-mode" id="clockMode">
-  <div class="version-badge" style="position:absolute;top:4px;left:4px;" onclick="toggleDbg()">v78.72 🔧</div>
+  <div class="version-badge" style="position:absolute;top:4px;left:4px;" onclick="toggleDbg()">v78.73 🔧</div>
   <div class="clock-live-time" id="segCanvas">--:--:--</div>
   <div class="clock-date" id="clockDate"></div>
   <div class="clock-tomorrow" id="clockTomorrow"></div>
@@ -255,7 +255,9 @@ function fmtClock(d){
   return String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')+':'+String(d.getSeconds()).padStart(2,'0');
 }
 
-const DAYS=['ראשון','שני','שלישי','רביעי','חמישי','שישי','שבת'];
+const DAYS=['ראשון','שני','שלישי','רביעי','חמישי','שבת'];
+// תיקון: שמירה על מערך הימים המקורי במלואו (7 ימים)
+DAYS.splice(5, 0, 'שישי');
 
 function drawSeg(t){
   const el = document.getElementById('segCanvas');
@@ -306,6 +308,8 @@ function tick(){
   const MINUS10=-600000;
   const oneHrBeforeTmr=tmrMs===null ? null : tmrMs-3600000;
   const inClockMode=diffSr!==null && diffSr<MINUS10 && (!oneHrBeforeTmr || t<oneHrBeforeTmr);
+
+  document.body.classList.toggle('in-clock-mode', inClockMode);
 
   const currentEl=document.getElementById('currentTime');
   const inlineHanetzEl=document.getElementById('inlineHanetzTime');
